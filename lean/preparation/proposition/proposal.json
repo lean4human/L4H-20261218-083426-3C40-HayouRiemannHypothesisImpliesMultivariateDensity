@@ -1,0 +1,165 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an integer $d\\ge 2$, put $I_d=(0,1)^d\\subset\\mathbb R^d$ with Lebesgue measure",
+      "id": "en-cube-measure",
+      "lean_fragment": "noncomputable abbrev hayouCubeMeasure (d : ℕ) : Measure (Fin d → ℝ) :=\n  Measure.pi (fun _ : Fin d => (volume : Measure ℝ).restrict (Set.Ioo 0 1))\n\nabbrev HayouCubeL2 (d : ℕ) := Lp ℝ 2 (hayouCubeMeasure d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $\\rho(t)=t-\\lfloor t\\rfloor$ for $t\\in\\mathbb R$.",
+      "id": "en-fractional-part",
+      "lean_fragment": "Int.fract (network.beta i j / x j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $m\\ge 1$ is a finite integer common to all coordinates, $c_{i,j}\\in\\mathbb R$, $0<\\beta_{i,j}<1$ for every $1\\le i\\le m$, $1\\le j\\le d$",
+      "id": "en-parameters",
+      "lean_fragment": "structure HayouNetwork (d : ℕ) where\n  width : ℕ\n  width_pos : 1 ≤ width\n  coeff : Fin width → Fin d → ℝ\n  beta : Fin width → Fin d → ℝ\n  beta_mem : ∀ i j, beta i j ∈ Set.Ioo 0 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal N_d$ consist of the real-valued functions on $I_d$ of the form\n$$\nf(x)=\\sum_{j=1}^{d}\\sum_{i=1}^{m}c_{i,j}\\,\\rho\\!\\left(\\frac{\\beta_{i,j}}{x_j}\\right),\n$$",
+      "id": "en-network-formula",
+      "lean_fragment": "noncomputable def hayouNetworkValue {d : ℕ} (network : HayouNetwork d)\n    (x : Fin d → ℝ) : ℝ :=\n  ∑ j, ∑ i, network.coeff i j * Int.fract (network.beta i j / x j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $m\\ge 1$ is a finite integer common to all coordinates, $c_{i,j}\\in\\mathbb R$, $0<\\beta_{i,j}<1$ for every $1\\le i\\le m$, $1\\le j\\le d$, and\n$$\n\\sum_{j=1}^{d}\\sum_{i=1}^{m} c_{i,j}\\beta_{i,j}=0.\n$$",
+      "id": "en-global-balance",
+      "lean_fragment": "balance : ∑ j, ∑ i, coeff i j * beta i j = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The density is in the norm $\\|g\\|_2=(\\int_{I_d}|g(x)|^2\\,dx)^{1/2}$, with functions identified almost everywhere.",
+      "id": "en-lp-realization",
+      "lean_fragment": "def hayouNetworkClass (d : ℕ) : Set (HayouCubeL2 d) :=\n  {f | ∃ network : HayouNetwork d,\n    ∃ h : MemLp (hayouNetworkValue network) 2 (hayouCubeMeasure d),\n      h.toLp (hayouNetworkValue network) = f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here classical RH asserts that all nontrivial zeros of the Riemann zeta function have real part $1/2$.",
+      "id": "en-classical-rh",
+      "lean_fragment": "RiemannHypothesis",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $\\mathrm{RH}$ imply that for every integer $d\\ge 2$, $\\mathcal N_d$ is dense in the whole real space $L^2(I_d;\\mathbb R)$? Equivalently, under $\\mathrm{RH}$, for every such $d$, every $g\\in L^2(I_d;\\mathbb R)$ and every $\\varepsilon>0$, must there exist an admissible $f\\in\\mathcal N_d$ with $\\|g-f\\|_2<\\varepsilon$?",
+      "id": "en-whole-space-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  RiemannHypothesis → ∀ d : ℕ, 2 ≤ d → Dense (hayouNetworkClass d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对整数 $d\\ge2$，记 $I_d=(0,1)^d\\subset\\mathbb R^d$，赋予其勒贝格测度",
+      "id": "zh-cube-measure",
+      "lean_fragment": "noncomputable abbrev hayouCubeMeasure (d : ℕ) : Measure (Fin d → ℝ) :=\n  Measure.pi (fun _ : Fin d => (volume : Measure ℝ).restrict (Set.Ioo 0 1))\n\nabbrev HayouCubeL2 (d : ℕ) := Lp ℝ 2 (hayouCubeMeasure d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "定义小数部分函数 $\\rho(t)=t-\\lfloor t\\rfloor$（$t\\in\\mathbb R$）。",
+      "id": "zh-fractional-part",
+      "lean_fragment": "Int.fract (network.beta i j / x j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "其中 $m\\ge1$ 为各坐标共同使用的有限整数宽度，对于所有 $1\\le i\\le m$、$1\\le j\\le d$，有 $c_{i,j}\\in\\mathbb R$、$0<\\beta_{i,j}<1$",
+      "id": "zh-parameters",
+      "lean_fragment": "structure HayouNetwork (d : ℕ) where\n  width : ℕ\n  width_pos : 1 ≤ width\n  coeff : Fin width → Fin d → ℝ\n  beta : Fin width → Fin d → ℝ\n  beta_mem : ∀ i j, beta i j ∈ Set.Ioo 0 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $\\mathcal N_d$ 为 $I_d$ 上所有具有以下形式的实值函数组成的集合：\n$$\nf(x)=\\sum_{j=1}^{d}\\sum_{i=1}^{m}c_{i,j}\\,\\rho\\!\\left(\\frac{\\beta_{i,j}}{x_j}\\right).\n$$",
+      "id": "zh-network-formula",
+      "lean_fragment": "noncomputable def hayouNetworkValue {d : ℕ} (network : HayouNetwork d)\n    (x : Fin d → ℝ) : ℝ :=\n  ∑ j, ∑ i, network.coeff i j * Int.fract (network.beta i j / x j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "其中 $m\\ge1$ 为各坐标共同使用的有限整数宽度，对于所有 $1\\le i\\le m$、$1\\le j\\le d$，有 $c_{i,j}\\in\\mathbb R$、$0<\\beta_{i,j}<1$，且满足\n$$\n\\sum_{j=1}^{d}\\sum_{i=1}^{m} c_{i,j}\\beta_{i,j}=0.\n$$",
+      "id": "zh-global-balance",
+      "lean_fragment": "balance : ∑ j, ∑ i, coeff i j * beta i j = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "稠密性采用范数 $\\|g\\|_2=(\\int_{I_d}|g(x)|^2\\,dx)^{1/2}$，函数按几乎处处相等取等价类。",
+      "id": "zh-lp-realization",
+      "lean_fragment": "def hayouNetworkClass (d : ℕ) : Set (HayouCubeL2 d) :=\n  {f | ∃ network : HayouNetwork d,\n    ∃ h : MemLp (hayouNetworkValue network) 2 (hayouCubeMeasure d),\n      h.toLp (hayouNetworkValue network) = f}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "经典黎曼假设断言黎曼 ζ 函数的所有非平凡零点的实部均为 $1/2$。",
+      "id": "zh-classical-rh",
+      "lean_fragment": "RiemannHypothesis",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathrm{RH}$ 是否蕴含对于每个整数 $d\\ge2$，$\\mathcal N_d$ 在整个实值空间 $L^2(I_d;\\mathbb R)$ 中稠密？等价地，在 $\\mathrm{RH}$ 成立的前提下，是否对每个这样的 $d$、每个 $g\\in L^2(I_d;\\mathbb R)$ 和每个 $\\varepsilon>0$，都存在满足上述条件的 $f\\in\\mathcal N_d$，使得 $\\|g-f\\|_2<\\varepsilon$？",
+      "id": "zh-whole-space-implication",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  RiemannHypothesis → ∀ d : ℕ, 2 ≤ d → Dense (hayouNetworkClass d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-44d581667139e04b3f78e9ae52489313d62f041c",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states Hayou’s question as one implication for all dimensions at least two, with the paper’s admissible networks represented as equivalence classes in real L². The centered product of two distinct coordinates, each shifted by one half, illustrates the obstruction. Each additive term is orthogonal to the product because an unused centered coordinate integrates to zero. Its least distance from the networks is 1/12, attained at the zero network. A disproof of the implication requires both RH and failure of density in at least one dimension.",
+      "credit": "Soufiane Hayou posed the full-density question in arXiv:2309.09171v1, §3.1, and defined the family in §3. Nyman and Beurling supplied the one-dimensional background. Trureturing’s networkClass_separation gives the multidimensional separation and the sharp distance. The supplied GRH file credits the proof behind riemannHypothesis to Levent Alpöge with Claude. A complete formal witness for this target remains pending.",
+      "motivation": "The Nyman–Beurling criterion links the Riemann hypothesis to approximation by fractional-part functions on the unit interval. Hayou asked whether the same hypothesis would let networks that add functions of separate coordinates approximate every square-integrable function on a higher-dimensional cube. Approximating a constant is one instance of that question. Approximating a function that depends jointly on two coordinates puts the additive architecture to a different test.",
+      "statement": "Let $\\mathrm{RH}$ be the classical Riemann hypothesis for the Riemann zeta function. For an integer $d\\ge 2$, put $I_d=(0,1)^d\\subset\\mathbb R^d$ with Lebesgue measure, and let $\\rho(t)=t-\\lfloor t\\rfloor$ for $t\\in\\mathbb R$.\n\nLet $\\mathcal N_d$ consist of the real-valued functions on $I_d$ of the form\n$$\nf(x)=\\sum_{j=1}^{d}\\sum_{i=1}^{m}c_{i,j}\\,\\rho\\!\\left(\\frac{\\beta_{i,j}}{x_j}\\right),\n$$\nwhere $m\\ge 1$ is a finite integer common to all coordinates, $c_{i,j}\\in\\mathbb R$, $0<\\beta_{i,j}<1$ for every $1\\le i\\le m$, $1\\le j\\le d$, and\n$$\n\\sum_{j=1}^{d}\\sum_{i=1}^{m} c_{i,j}\\beta_{i,j}=0.\n$$\n\nDoes $\\mathrm{RH}$ imply that for every integer $d\\ge 2$, $\\mathcal N_d$ is dense in the whole real space $L^2(I_d;\\mathbb R)$? Equivalently, under $\\mathrm{RH}$, for every such $d$, every $g\\in L^2(I_d;\\mathbb R)$ and every $\\varepsilon>0$, must there exist an admissible $f\\in\\mathcal N_d$ with $\\|g-f\\|_2<\\varepsilon$?",
+      "title": "Does the Riemann hypothesis imply full density of Hayou's multivariate additive networks?"
+    },
+    "zh": {
+      "contribution": "冻结命题把 Hayou 的问题写成一个对所有至少二维的情形都适用的蕴含，并把论文允许的网络表示为实值 L² 中按几乎处处相等得到的等价类。取两个不同坐标，各减去二分之一后相乘。对任一加性项作内积时，乘积中至少有一个该项未用到的中心化坐标，其积分为零。因此，乘积到网络族的最小距离为 1/12，由零网络达到。否证该蕴含需要黎曼假设成立，并且至少一个维数的稠密性失败。",
+      "credit": "Soufiane Hayou 在 arXiv:2309.09171v1 第 3.1 节提出整个空间的稠密性问题，并在第 3 节定义网络族。一维背景来自 Nyman 和 Beurling。Trureturing 的 networkClass_separation 给出多维情形的不稠密性及精确最小距离。所给 GRH 文件将 riemannHypothesis 所用证明归功于 Levent Alpöge 与 Claude。本冻结目标的完整形式化证据仍待验证。",
+      "motivation": "奈曼–伯灵判据把黎曼假设与单位区间上用小数部分函数进行逼近联系起来。Hayou 提出，在同一假设下，把各坐标各自的函数相加得到的网络，能否逼近高维单位立方体上的每个平方可积函数。逼近常数是其中一个例子。两个坐标共同决定的函数则直接检验这种加性结构的逼近能力。",
+      "statement": "设 $\\mathrm{RH}$ 为关于黎曼 ζ 函数的经典黎曼假设。对整数 $d\\ge2$，记 $I_d=(0,1)^d\\subset\\mathbb R^d$，赋予其勒贝格测度，并定义小数部分函数 $\\rho(t)=t-\\lfloor t\\rfloor$（$t\\in\\mathbb R$）。\n\n令 $\\mathcal N_d$ 为 $I_d$ 上所有具有以下形式的实值函数组成的集合：\n$$\nf(x)=\\sum_{j=1}^{d}\\sum_{i=1}^{m}c_{i,j}\\,\\rho\\!\\left(\\frac{\\beta_{i,j}}{x_j}\\right).\n$$\n其中 $m\\ge1$ 为各坐标共同使用的有限整数宽度，对于所有 $1\\le i\\le m$、$1\\le j\\le d$，有 $c_{i,j}\\in\\mathbb R$、$0<\\beta_{i,j}<1$，且满足\n$$\n\\sum_{j=1}^{d}\\sum_{i=1}^{m} c_{i,j}\\beta_{i,j}=0.\n$$\n\n$\\mathrm{RH}$ 是否蕴含对于每个整数 $d\\ge2$，$\\mathcal N_d$ 在整个实值空间 $L^2(I_d;\\mathbb R)$ 中稠密？等价地，在 $\\mathrm{RH}$ 成立的前提下，是否对每个这样的 $d$、每个 $g\\in L^2(I_d;\\mathbb R)$ 和每个 $\\varepsilon>0$，都存在满足上述条件的 $f\\in\\mathcal N_d$，使得 $\\|g-f\\|_2<\\varepsilon$？",
+      "title": "黎曼假设是否蕴含 Hayou 多维加性网络族在整个平方可积函数空间中稠密？"
+    }
+  },
+  "repository": "lean4human/L4H-20261218-083426-3C40-HayouRiemannHypothesisImpliesMultivariateDensity",
+  "review_scope": {
+    "boundary_cases": "Dimension two and width one are included. Dimension one belongs to the earlier criterion. Dilation endpoints 0 and 1 and input faces are excluded. The real fractional part remains bounded near a face and ambient evaluation has no effect on the L² class outside the cube.",
+    "correspondence": {
+      "conclusion": "Dense means that the closure of the admissible network classes is all of HayouCubeL2 d. Equivalently, for every real L² target g and every ε > 0 there is a network whose L² distance to g is strictly below ε.",
+      "correspondence": "Finite indexing bijects the paper’s coordinate and width indices with Fin d and Fin width. The paper’s function formula is the restriction of hayouNetworkValue to the open cube. Restriction and a measurable zero extension give inverse identifications up to almost-everywhere equality for the restricted product measure. Every admissible parameter choice yields MemLp by the finite bound on the absolute value of the sum. Conversely every member of the Lean set is represented by a network with exactly the source’s parameter constraints.",
+      "definitions": "Use the real L² norm for Lebesgue measure on the open cube, the real fractional part after coordinatewise reciprocal dilation, one finite positive width shared by all coordinates, real coefficients, open-unit-interval dilations and one scalar sum of coefficient–dilation products over all pairs of indices.",
+      "hypotheses": "The implication assumes Mathlib’s classical RiemannHypothesis for the Riemann zeta function. In the consequent d is universally quantified over naturals subject to 2 ≤ d. The structural hypotheses of membership constrain each network’s width, dilations and total balance.",
+      "reviewer": "site-review-oNX8ph6X0Eymh0nbVKMF_W7p6D6uxv3EHy4Hi8ZMKL0",
+      "scope": "A proof of the frozen implication answers yes. A classical proof of its negation gives RH together with some d ≥ 2 where the same set fails to be dense in that whole space. Equivalent failure of approximation is an L² target and a positive radius excluding all admissible networks. Section 3’s density-to-zero-free-region direction, constant-one approximation and finite-height numerical checks concern different claims. Given the unconditional separation, the implication has the same truth value as ¬RH. The scope of either verdict is still the original conditional question.",
+      "source_statement": "Hayou, arXiv:2309.09171v1, §3.1 (printed p. 4), asks whether RH implies density of the section 3 family N_d in L²(I_d) in dimensions d ≥ 2. Sections 2.1 and 3 supply the definitions. Both corrected README statements ask this question."
+    },
+    "dependencies": "Target.lean imports Mathlib for RiemannHypothesis, real fractional part, the product measure, Lp and Dense. The named Trureturing file spells out the same product-restriction identity and boundedness proof, then proves unconditional separation for its network class. The named Darses-GRH.lean snapshot at the supplied f756fd7a6fd9869b09ad875b9114a42b6a8d663d coordinate declares the classical RH proof via New.zeta_zeros_on_line New.grh. Those files supply ingredients for a disproof at d = 2 after identifying the classes and establishing the imported RH proof in the target environment. This source review checks the supplied declarations and their scope. Formal verification of a combined witness remains pending. The supplied local snapshots were reviewed under the coordinates given in the brief. The corresponding Git objects were unavailable in the local repositories checked, so commit membership remains unverified.",
+    "domains": "Inputs lie in I_d with Lebesgue measure and outputs are real. Measure.pi of the d restricted one-dimensional Lebesgue measures is the restriction of ambient Lebesgue measure to the open cube. Lp ℝ 2 represents its real functions modulo almost-everywhere equality with the L² norm.",
+    "nonvacuity": "For any d, take width one, all dilations 1/2 and all coefficients zero to obtain the zero network. For every valid network, the measurable coordinate projections, division and fractional part make the entire sum measurable. Its absolute value is bounded by the finite sum of absolute coefficients. The cube has measure one, so its squared absolute value has finite integral and an L² certificate exists.",
+    "preparer": "site-publication-44d581667139e04b3f78e9ae52489313d62f041c",
+    "reviewer": "site-review-oNX8ph6X0Eymh0nbVKMF_W7p6D6uxv3EHy4Hi8ZMKL0",
+    "source_sha256": "e1ff7ee74dc985314be99085073a788fca36fb37db8c252558f458446e22c6a0",
+    "target_digest": "7d53c56a668c0bb9a26f1251792743dd21d616814f60bcedb1829594fb91a0a3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Soufiane Hayou"
+    ],
+    "locator": "arXiv:2309.09171v1, Section 3.1, p. 4; definitions in Section 2.1, p. 2, and Section 3, p. 4",
+    "path": "README.md",
+    "prior_credit": "Soufiane Hayou posed the full-space density question. The pinned Trureturing theorem networkClass_separation establishes unconditional non-density in every dimension at least two and the sharp least distance of the centered-product witness from the admissible networks. The separately pinned GRH file declares riemannHypothesis, with its proof credited there to Levent Alpöge with Claude. Combining the separation in dimension two with that RH declaration and identifying the identical network classes gives a route to refuting the exact implication. The named sources provide the two proof ingredients. Verification of a complete witness for the exact publication target remains pending.",
+    "revision": "44d581667139e04b3f78e9ae52489313d62f041c",
+    "sha256": "e1ff7ee74dc985314be99085073a788fca36fb37db8c252558f458446e22c6a0"
+  },
+  "source_digest": "e1ff7ee74dc985314be99085073a788fca36fb37db8c252558f458446e22c6a0",
+  "sources": {
+    "README.md": {
+      "sha256": "e1ff7ee74dc985314be99085073a788fca36fb37db8c252558f458446e22c6a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory\nopen scoped BigOperators\n\nnoncomputable abbrev hayouCubeMeasure (d : ℕ) : Measure (Fin d → ℝ) :=\n  Measure.pi (fun _ : Fin d => (volume : Measure ℝ).restrict (Set.Ioo 0 1))\n\nabbrev HayouCubeL2 (d : ℕ) := Lp ℝ 2 (hayouCubeMeasure d)\n\nstructure HayouNetwork (d : ℕ) where\n  width : ℕ\n  width_pos : 1 ≤ width\n  coeff : Fin width → Fin d → ℝ\n  beta : Fin width → Fin d → ℝ\n  beta_mem : ∀ i j, beta i j ∈ Set.Ioo 0 1\n  balance : ∑ j, ∑ i, coeff i j * beta i j = 0\n\nnoncomputable def hayouNetworkValue {d : ℕ} (network : HayouNetwork d)\n    (x : Fin d → ℝ) : ℝ :=\n  ∑ j, ∑ i, network.coeff i j * Int.fract (network.beta i j / x j)\n\ndef hayouNetworkClass (d : ℕ) : Set (HayouCubeL2 d) :=\n  {f | ∃ network : HayouNetwork d,\n    ∃ h : MemLp (hayouNetworkValue network) 2 (hayouCubeMeasure d),\n      h.toLp (hayouNetworkValue network) = f}\n\ndef wishpool_target_prop : Prop :=\n  RiemannHypothesis → ∀ d : ℕ, 2 ≤ d → Dense (hayouNetworkClass d)\n",
+    "state": "preparing",
+    "target_digest": "7d53c56a668c0bb9a26f1251792743dd21d616814f60bcedb1829594fb91a0a3"
+  },
+  "target_id": "proposition"
+}
