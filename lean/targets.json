@@ -13,11 +13,11 @@
     "proposition": {
       "kind": "open-question",
       "state": "preparing",
-      "target_digest": "7d53c56a668c0bb9a26f1251792743dd21d616814f60bcedb1829594fb91a0a3",
+      "target_digest": "18fd926d6895151d8add597463bf63f7f56ae0fb4d56173db2899bde942bd395",
       "source": {
-        "revision": "44d581667139e04b3f78e9ae52489313d62f041c",
+        "revision": "a462e00079045c10afa1db9cb26b80694a09780a",
         "path": "README.md",
-        "sha256": "e1ff7ee74dc985314be99085073a788fca36fb37db8c252558f458446e22c6a0",
+        "sha256": "6d7e581a841fc45fed5fa5e9cdfb5e3f9d0bc54d46e16f8f6d22c69887f8a723",
         "authors": [
           "Soufiane Hayou"
         ],
