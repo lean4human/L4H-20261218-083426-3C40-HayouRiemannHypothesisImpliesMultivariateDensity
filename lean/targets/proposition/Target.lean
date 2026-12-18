@@ -6,7 +6,7 @@ open scoped BigOperators
 noncomputable abbrev hayouCubeMeasure (d : ℕ) : Measure (Fin d → ℝ) :=
   Measure.pi (fun _ : Fin d => (volume : Measure ℝ).restrict (Set.Ioo 0 1))
 
-abbrev HayouCubeL2 (d : ℕ) := Lp ℝ 2 (hayouCubeMeasure d)
+noncomputable abbrev HayouCubeL2 (d : ℕ) := Lp ℝ 2 (hayouCubeMeasure d)
 
 structure HayouNetwork (d : ℕ) where
   width : ℕ

@@ -31,7 +31,7 @@ Location: arXiv:2309.09171v1, Section 3.1, p. 4; definitions in Section 2.1, p. 
 
 Soufiane Hayou posed the full-space density question. The pinned Trureturing theorem networkClass_separation establishes unconditional non-density in every dimension at least two and the sharp least distance of the centered-product witness from the admissible networks. The separately pinned GRH file declares riemannHypothesis, with its proof credited there to Levent Alpöge with Claude. Combining the separation in dimension two with that RH declaration and identifying the identical network classes gives a route to refuting the exact implication. The named sources provide the two proof ingredients. Verification of a complete witness for the exact publication target remains pending.
 
-Previous manuscript commit: `3236e401fb311db205712309df1a9c0872ca5131`
+Previous manuscript commit: `44d581667139e04b3f78e9ae52489313d62f041c`
 
 ## 中文题名
 
