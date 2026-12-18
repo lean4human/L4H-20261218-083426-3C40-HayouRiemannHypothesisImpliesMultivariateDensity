@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7d53c56a668c0bb9a26f1251792743dd21d616814f60bcedb1829594fb91a0a3",
-      "source": {
-        "revision": "44d581667139e04b3f78e9ae52489313d62f041c",
-        "path": "README.md",
-        "sha256": "e1ff7ee74dc985314be99085073a788fca36fb37db8c252558f458446e22c6a0",
-        "authors": [
-          "Soufiane Hayou"
-        ],
-        "locator": "arXiv:2309.09171v1, Section 3.1, p. 4; definitions in Section 2.1, p. 2, and Section 3, p. 4",
-        "prior_credit": "Soufiane Hayou posed the full-space density question. The pinned Trureturing theorem networkClass_separation establishes unconditional non-density in every dimension at least two and the sharp least distance of the centered-product witness from the admissible networks. The separately pinned GRH file declares riemannHypothesis, with its proof credited there to Levent Alpöge with Claude. Combining the separation in dimension two with that RH declaration and identifying the identical network classes gives a route to refuting the exact implication. The named sources provide the two proof ingredients. Verification of a complete witness for the exact publication target remains pending."
-      },
       "reading": {
         "en": {
           "statement": "Let $\\mathrm{RH}$ be the classical Riemann hypothesis for the Riemann zeta function. For an integer $d\\ge 2$, put $I_d=(0,1)^d\\subset\\mathbb R^d$ with Lebesgue measure, and let $\\rho(t)=t-\\lfloor t\\rfloor$ for $t\\in\\mathbb R$.\n\nLet $\\mathcal N_d$ consist of the real-valued functions on $I_d$ of the form\n$$\nf(x)=\\sum_{j=1}^{d}\\sum_{i=1}^{m}c_{i,j}\\,\\rho\\!\\left(\\frac{\\beta_{i,j}}{x_j}\\right),\n$$\nwhere $m\\ge 1$ is a finite integer common to all coordinates, $c_{i,j}\\in\\mathbb R$, $0<\\beta_{i,j}<1$ for every $1\\le i\\le m$, $1\\le j\\le d$, and\n$$\n\\sum_{j=1}^{d}\\sum_{i=1}^{m} c_{i,j}\\beta_{i,j}=0.\n$$\n\nDoes $\\mathrm{RH}$ imply that for every integer $d\\ge 2$, $\\mathcal N_d$ is dense in the whole real space $L^2(I_d;\\mathbb R)$? Equivalently, under $\\mathrm{RH}$, for every such $d$, every $g\\in L^2(I_d;\\mathbb R)$ and every $\\varepsilon>0$, must there exist an admissible $f\\in\\mathcal N_d$ with $\\|g-f\\|_2<\\varepsilon$?",
@@ -35,7 +23,43 @@
           "title": "黎曼假设是否蕴含 Hayou 多维加性网络族在整个平方可积函数空间中稠密？",
           "value": "形式化原始蕴含命题有助于明确逼近整个实值平方可积函数空间与逼近常值函数一之间的区别。精确定义保留加性网络结构及全局平衡约束，使中心化乘积函数造成的障碍和黎曼假设前件的独立作用可直接检验。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Dimension two and width one are included. Dimension one belongs to the earlier criterion. Dilation endpoints 0 and 1 and input faces are excluded. The real fractional part remains bounded near a face and ambient evaluation has no effect on the L² class outside the cube.",
+        "correspondence": {
+          "conclusion": "Dense means that the closure of the admissible network classes is all of HayouCubeL2 d. Equivalently, for every real L² target g and every ε > 0 there is a network whose L² distance to g is strictly below ε.",
+          "correspondence": "Finite indexing bijects the paper’s coordinate and width indices with Fin d and Fin width. The paper’s function formula is the restriction of hayouNetworkValue to the open cube. Restriction and a measurable zero extension give inverse identifications up to almost-everywhere equality for the restricted product measure. Every admissible parameter choice yields MemLp by the finite bound on the absolute value of the sum. Conversely every member of the Lean set is represented by a network with exactly the source’s parameter constraints.",
+          "definitions": "Use the real L² norm for Lebesgue measure on the open cube, the real fractional part after coordinatewise reciprocal dilation, one finite positive width shared by all coordinates, real coefficients, open-unit-interval dilations and one scalar sum of coefficient–dilation products over all pairs of indices.",
+          "hypotheses": "The implication assumes Mathlib’s classical RiemannHypothesis for the Riemann zeta function. In the consequent d is universally quantified over naturals subject to 2 ≤ d. The structural hypotheses of membership constrain each network’s width, dilations and total balance.",
+          "reviewer": "site-review-oNX8ph6X0Eymh0nbVKMF_W7p6D6uxv3EHy4Hi8ZMKL0",
+          "scope": "A proof of the frozen implication answers yes. A classical proof of its negation gives RH together with some d ≥ 2 where the same set fails to be dense in that whole space. Equivalent failure of approximation is an L² target and a positive radius excluding all admissible networks. Section 3’s density-to-zero-free-region direction, constant-one approximation and finite-height numerical checks concern different claims. Given the unconditional separation, the implication has the same truth value as ¬RH. The scope of either verdict is still the original conditional question.",
+          "source_statement": "Hayou, arXiv:2309.09171v1, §3.1 (printed p. 4), asks whether RH implies density of the section 3 family N_d in L²(I_d) in dimensions d ≥ 2. Sections 2.1 and 3 supply the definitions. Both corrected README statements ask this question."
+        },
+        "dependencies": "Target.lean imports Mathlib for RiemannHypothesis, real fractional part, the product measure, Lp and Dense. The named Trureturing file spells out the same product-restriction identity and boundedness proof, then proves unconditional separation for its network class. The named Darses-GRH.lean snapshot at the supplied f756fd7a6fd9869b09ad875b9114a42b6a8d663d coordinate declares the classical RH proof via New.zeta_zeros_on_line New.grh. Those files supply ingredients for a disproof at d = 2 after identifying the classes and establishing the imported RH proof in the target environment. This source review checks the supplied declarations and their scope. Formal verification of a combined witness remains pending. The supplied local snapshots were reviewed under the coordinates given in the brief. The corresponding Git objects were unavailable in the local repositories checked, so commit membership remains unverified.",
+        "domains": "Inputs lie in I_d with Lebesgue measure and outputs are real. Measure.pi of the d restricted one-dimensional Lebesgue measures is the restriction of ambient Lebesgue measure to the open cube. Lp ℝ 2 represents its real functions modulo almost-everywhere equality with the L² norm.",
+        "evidence": {
+          "audit_sha256": "b6a5eb1ce4e0f890ddaaa8ede7a41e6e7629ea90f0ea79e34d438d373b58e439",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe89fea6d5808364750e6c7d56ba4a73af963e61f50e753605e06e7dc933efdb"
+        },
+        "nonvacuity": "For any d, take width one, all dilations 1/2 and all coefficients zero to obtain the zero network. For every valid network, the measurable coordinate projections, division and fractional part make the entire sum measurable. Its absolute value is bounded by the finite sum of absolute coefficients. The cube has measure one, so its squared absolute value has finite integral and an L² certificate exists.",
+        "preparer": "site-publication-44d581667139e04b3f78e9ae52489313d62f041c",
+        "reviewer": "site-review-oNX8ph6X0Eymh0nbVKMF_W7p6D6uxv3EHy4Hi8ZMKL0",
+        "source_sha256": "e1ff7ee74dc985314be99085073a788fca36fb37db8c252558f458446e22c6a0",
+        "target_digest": "7d53c56a668c0bb9a26f1251792743dd21d616814f60bcedb1829594fb91a0a3"
+      },
+      "source": {
+        "authors": [
+          "Soufiane Hayou"
+        ],
+        "locator": "arXiv:2309.09171v1, Section 3.1, p. 4; definitions in Section 2.1, p. 2, and Section 3, p. 4",
+        "path": "README.md",
+        "prior_credit": "Soufiane Hayou posed the full-space density question. The pinned Trureturing theorem networkClass_separation establishes unconditional non-density in every dimension at least two and the sharp least distance of the centered-product witness from the admissible networks. The separately pinned GRH file declares riemannHypothesis, with its proof credited there to Levent Alpöge with Claude. Combining the separation in dimension two with that RH declaration and identifying the identical network classes gives a route to refuting the exact implication. The named sources provide the two proof ingredients. Verification of a complete witness for the exact publication target remains pending.",
+        "revision": "44d581667139e04b3f78e9ae52489313d62f041c",
+        "sha256": "e1ff7ee74dc985314be99085073a788fca36fb37db8c252558f458446e22c6a0"
+      },
+      "state": "ready",
+      "target_digest": "7d53c56a668c0bb9a26f1251792743dd21d616814f60bcedb1829594fb91a0a3"
     }
   }
 }
