@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "7d53c56a668c0bb9a26f1251792743dd21d616814f60bcedb1829594fb91a0a3",
       "source": {
-        "revision": "3236e401fb311db205712309df1a9c0872ca5131",
+        "revision": "44d581667139e04b3f78e9ae52489313d62f041c",
         "path": "README.md",
-        "sha256": "bef743dee23bf66cefb1d301515757299474353c90d204ed2b6473d00f1c8707",
+        "sha256": "e1ff7ee74dc985314be99085073a788fca36fb37db8c252558f458446e22c6a0",
         "authors": [
           "Soufiane Hayou"
         ],
