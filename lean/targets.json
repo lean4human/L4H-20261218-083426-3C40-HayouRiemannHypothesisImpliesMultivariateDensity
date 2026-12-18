@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261218-083426-3C40-HayouRiemannHypothesisImpliesMultivariateDensity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "7d53c56a668c0bb9a26f1251792743dd21d616814f60bcedb1829594fb91a0a3",
+      "source": {
+        "revision": "3236e401fb311db205712309df1a9c0872ca5131",
+        "path": "README.md",
+        "sha256": "bef743dee23bf66cefb1d301515757299474353c90d204ed2b6473d00f1c8707",
+        "authors": [
+          "Soufiane Hayou"
+        ],
+        "locator": "arXiv:2309.09171v1, Section 3.1, p. 4; definitions in Section 2.1, p. 2, and Section 3, p. 4",
+        "prior_credit": "Soufiane Hayou posed the full-space density question. The pinned Trureturing theorem networkClass_separation establishes unconditional non-density in every dimension at least two and the sharp least distance of the centered-product witness from the admissible networks. The separately pinned GRH file declares riemannHypothesis, with its proof credited there to Levent Alpöge with Claude. Combining the separation in dimension two with that RH declaration and identifying the identical network classes gives a route to refuting the exact implication. The named sources provide the two proof ingredients. Verification of a complete witness for the exact publication target remains pending."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $\\mathrm{RH}$ be the classical Riemann hypothesis for the Riemann zeta function. For an integer $d\\ge 2$, put $I_d=(0,1)^d\\subset\\mathbb R^d$ with Lebesgue measure, and let $\\rho(t)=t-\\lfloor t\\rfloor$ for $t\\in\\mathbb R$.\n\nLet $\\mathcal N_d$ consist of the real-valued functions on $I_d$ of the form\n$$\nf(x)=\\sum_{j=1}^{d}\\sum_{i=1}^{m}c_{i,j}\\,\\rho\\!\\left(\\frac{\\beta_{i,j}}{x_j}\\right),\n$$\nwhere $m\\ge 1$ is a finite integer common to all coordinates, $c_{i,j}\\in\\mathbb R$, $0<\\beta_{i,j}<1$ for every $1\\le i\\le m$, $1\\le j\\le d$, and\n$$\n\\sum_{j=1}^{d}\\sum_{i=1}^{m} c_{i,j}\\beta_{i,j}=0.\n$$\n\nDoes $\\mathrm{RH}$ imply that for every integer $d\\ge 2$, $\\mathcal N_d$ is dense in the whole real space $L^2(I_d;\\mathbb R)$? Equivalently, under $\\mathrm{RH}$, for every such $d$, every $g\\in L^2(I_d;\\mathbb R)$ and every $\\varepsilon>0$, must there exist an admissible $f\\in\\mathcal N_d$ with $\\|g-f\\|_2<\\varepsilon$?",
+          "title": "Does the Riemann hypothesis imply full density of Hayou's multivariate additive networks?",
+          "value": "Formalizing the precise original implication identifies the distinction between approximation of all real square-integrable functions and approximation of the constant function one. The definition preserves the additive architecture and its global balance constraint, making the centered-product obstruction and the separate role of the RH premise directly checkable."
+        },
+        "zh": {
+          "statement": "设 $\\mathrm{RH}$ 为关于黎曼 ζ 函数的经典黎曼假设。对整数 $d\\ge2$，记 $I_d=(0,1)^d\\subset\\mathbb R^d$，赋予其勒贝格测度，并定义小数部分函数 $\\rho(t)=t-\\lfloor t\\rfloor$（$t\\in\\mathbb R$）。\n\n令 $\\mathcal N_d$ 为 $I_d$ 上所有具有以下形式的实值函数组成的集合：\n$$\nf(x)=\\sum_{j=1}^{d}\\sum_{i=1}^{m}c_{i,j}\\,\\rho\\!\\left(\\frac{\\beta_{i,j}}{x_j}\\right).\n$$\n其中 $m\\ge1$ 为各坐标共同使用的有限整数宽度，对于所有 $1\\le i\\le m$、$1\\le j\\le d$，有 $c_{i,j}\\in\\mathbb R$、$0<\\beta_{i,j}<1$，且满足\n$$\n\\sum_{j=1}^{d}\\sum_{i=1}^{m} c_{i,j}\\beta_{i,j}=0.\n$$\n\n$\\mathrm{RH}$ 是否蕴含对于每个整数 $d\\ge2$，$\\mathcal N_d$ 在整个实值空间 $L^2(I_d;\\mathbb R)$ 中稠密？等价地，在 $\\mathrm{RH}$ 成立的前提下，是否对每个这样的 $d$、每个 $g\\in L^2(I_d;\\mathbb R)$ 和每个 $\\varepsilon>0$，都存在满足上述条件的 $f\\in\\mathcal N_d$，使得 $\\|g-f\\|_2<\\varepsilon$？",
+          "title": "黎曼假设是否蕴含 Hayou 多维加性网络族在整个平方可积函数空间中稠密？",
+          "value": "形式化原始蕴含命题有助于明确逼近整个实值平方可积函数空间与逼近常值函数一之间的区别。精确定义保留加性网络结构及全局平衡约束，使中心化乘积函数造成的障碍和黎曼假设前件的独立作用可直接检验。"
+        }
+      }
+    }
+  }
 }
